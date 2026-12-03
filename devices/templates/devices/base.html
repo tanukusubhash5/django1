@@ -9,14 +9,25 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="{% url 'dashboard' %}">NetPulse</a>
-    <nav>
-      <a href="{% url 'dashboard' %}">Overview</a>
-      <a href="{% url 'device_list' %}">Inventory</a>
-      <a href="{% url 'admin:index' %}">Admin</a>
-    </nav>
+    <div class="topbar-inner">
+      <a class="brand" href="{% url 'dashboard' %}" aria-label="NetPulse home">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span>NetPulse</span>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="{% url 'dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+          <span aria-hidden="true">⌂</span> Overview
+        </a>
+        <a href="{% url 'device_list' %}" class="{% if request.resolver_match.url_name == 'device_list' %}active{% endif %}">
+          <span aria-hidden="true">▦</span> Inventory
+        </a>
+        <a href="{% url 'admin:index' %}">
+          <span aria-hidden="true">⚙</span> Admin
+        </a>
+      </nav>
+    </div>
   </header>
-  <main>
+  <main class="app-main">
     {% block content %}{% endblock %}
   </main>
 </body>

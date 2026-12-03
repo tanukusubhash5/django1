@@ -10,6 +10,10 @@ def dashboard(request):
         'online_devices': devices.filter(status=Device.Status.ONLINE).count(),
         'offline_devices': devices.filter(status=Device.Status.OFFLINE).count(),
         'location_count': devices.values('location').distinct().count(),
+        'router_count': devices.filter(device_type=Device.DeviceType.ROUTER).count(),
+        'switch_count': devices.filter(device_type=Device.DeviceType.SWITCH).count(),
+        'server_count': devices.filter(device_type=Device.DeviceType.SERVER).count(),
+        'recent_devices': devices.order_by('-created_at')[:5],
         'add_device_url': reverse('admin:devices_device_add'),
     }
     return render(request, 'devices/dashboard.html', context)

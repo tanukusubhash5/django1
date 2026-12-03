@@ -3,30 +3,27 @@
 {% block content %}
 <section class="page-header">
   <div>
-    <p class="eyebrow">NETWORK OPERATIONS</p>
+    <p class="eyebrow"><span class="eyebrow-dot"></span> NETWORK OPERATIONS</p>
     <h1>Device inventory</h1>
+    <p class="page-subtitle">{{ devices|length }} device{{ devices|length|pluralize }} found</p>
   </div>
-  <a class="button" href="{{ add_device_url }}">+ Add Device</a>
+  <a class="button" href="{{ add_device_url }}"><span aria-hidden="true">+</span> Add Device</a>
 </section>
 
 <form class="filters" method="get">
-  <label>Search
-    <input type="search" name="search" value="{{ search }}" placeholder="Name, ID, IP or location">
+  <label class="search-field">Search
+    <span class="input-with-icon"><span aria-hidden="true">⌕</span><input type="search" name="search" value="{{ search }}" placeholder="Name, ID, IP or location"></span>
   </label>
   <label>Device type
     <select name="device_type">
       <option value="">All types</option>
-      {% for value, label in device_types %}
-        <option value="{{ value }}" {% if device_type == value %}selected{% endif %}>{{ label }}</option>
-      {% endfor %}
+      {% for value, label in device_types %}<option value="{{ value }}" {% if device_type == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
     </select>
   </label>
   <label>Status
     <select name="status">
       <option value="">All statuses</option>
-      {% for value, label in statuses %}
-        <option value="{{ value }}" {% if status == value %}selected{% endif %}>{{ label }}</option>
-      {% endfor %}
+      {% for value, label in statuses %}<option value="{{ value }}" {% if status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
     </select>
   </label>
   <button class="button" type="submit">Apply</button>
@@ -35,23 +32,15 @@
 
 <div class="table-wrap">
   <table>
-    <thead>
-      <tr><th>Device ID</th><th>Name</th><th>Type</th><th>IP address</th><th>Status</th><th>Location</th><th>Created</th></tr>
-    </thead>
+    <thead><tr><th>Device ID</th><th>Name</th><th>Type</th><th>IP address</th><th>Status</th><th>Location</th><th>Created</th></tr></thead>
     <tbody>
       {% for device in devices %}
       <tr>
-        <td><strong>{{ device.device_id }}</strong></td>
-        <td>{{ device.device_name }}</td>
-        <td>{{ device.device_type }}</td>
-        <td>{{ device.ip_address }}</td>
-        <td><span class="status {{ device.status|lower }}">{{ device.status }}</span></td>
-        <td>{{ device.location }}</td>
-        <td>{{ device.created_at|date:"Y-m-d" }}</td>
+        <td><strong>{{ device.device_id }}</strong></td><td>{{ device.device_name }}</td><td>{{ device.device_type }}</td>
+        <td>{{ device.ip_address }}</td><td><span class="status {{ device.status|lower }}"><i></i>{{ device.status }}</span></td>
+        <td>{{ device.location }}</td><td>{{ device.created_at|date:"Y-m-d" }}</td>
       </tr>
-      {% empty %}
-      <tr><td class="empty" colspan="7">No devices found.</td></tr>
-      {% endfor %}
+      {% empty %}<tr><td class="empty" colspan="7">No devices found.</td></tr>{% endfor %}
     </tbody>
   </table>
 </div>
